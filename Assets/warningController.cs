@@ -13,6 +13,8 @@ public class warningController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.linearVelocity = Vector2.down * speed;   
+        rb.linearVelocity = Vector2.down * speed;
+        //1秒後に消える
+        Destroy(gameObject, 1f);
     }
 }

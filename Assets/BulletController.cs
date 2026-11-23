@@ -14,6 +14,7 @@ public class BulletController : MonoBehaviour
     {
         //弾速
         transform.Translate(0, 0.2f, 0);
+
         //画面外に出たら消す
         if (transform.position.y > 6f ||
             transform.position.y < -6f ||

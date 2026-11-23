@@ -8,15 +8,20 @@ TagManager:
   - PBullet
   - Scrap
   - EBullet
+  - Heal
+  - ELaser
+  - Missile
+  - PLaser
+  - Plaser
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
-  - 
-  - 
+  - PLaser
+  - Enemy
   - 
   - 
   - 

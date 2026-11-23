@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class Enemy2Controller : MonoBehaviour
 {
-    int HP = 10;
+    float HP = 10f;
     public GameObject ScrapPrefab;
+    public GameObject HealthPrefab;
     public GameObject ExplosionPrefab;
     public float speed = 5f;
     private float timer = 0f;
@@ -11,6 +12,8 @@ public class Enemy2Controller : MonoBehaviour
     private Transform player;
     private Rigidbody2D rb;
     public GameObject EnemyBulletPrefab;
+    float damageInterval = 0.1f; // ダメージを受ける間隔（秒）
+    float damageTimer = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -47,6 +50,7 @@ public class Enemy2Controller : MonoBehaviour
     {
         //弾を撃つ
         timer += Time.deltaTime;
+        damageTimer += Time.deltaTime;
         if (timer >= 1f) // 1秒ごとに弾を撃つ
         {
             timer = 0f;
@@ -57,6 +61,7 @@ public class Enemy2Controller : MonoBehaviour
         if (HP <= 0)
         {
             GameObject Scrap = Instantiate(ScrapPrefab);
+            
             Scrap.transform.position = transform.position;
             ScoreManager.Instance.AddScore(scoreValue);
             Instantiate(ExplosionPrefab, transform.position, Quaternion.identity);
@@ -65,9 +70,28 @@ public class Enemy2Controller : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D other)
     {
+        PlayerController player = FindFirstObjectByType<PlayerController>();
         if (other.CompareTag("PBullet"))
         {
-            HP -= 1;
+            HP -= player.power;
         }
     }
+    void OnTriggerStay2D(Collider2D other)
+    {
+        PlayerController player = FindFirstObjectByType<PlayerController>();
+        if (other.CompareTag("Plaser"))
+        {
+            Debug.Log("レーザー判定成功！");
+            if (player == null) return;
+            if (damageTimer >= damageInterval)
+            {
+                HP -= player.power;
+                damageTimer = 0f;
+            }
+        }
+    }
+    /*public void laserDamage()
+    {
+        HP -= Player.power;
+    }*/
 }
